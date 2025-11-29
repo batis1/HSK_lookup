@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "HSK Instant Lookup",
+  "version": "1.1",
+  "description": "快速显示选中中文文本的HSK级别和拼音 - 美观、透明、高效",
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://whsk-backend-git-main-batis1s-projects.vercel.app/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HSK Lookup Settings"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

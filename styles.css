@@ -1,0 +1,17 @@
+/* Global styles for HSK Lookup Extension */
+/* Most styles are in Shadow DOM, but we can add page-level overrides if needed */
+
+/* Prevent text selection interference */
+::selection {
+    background-color: rgba(100, 150, 255, 0.2);
+}
+
+/* Ensure tooltip doesn't interfere with page interactions */
+#hsk-lookup-root {
+    pointer-events: none;
+}
+
+#hsk-lookup-root * {
+    user-select: none;
+    -webkit-user-select: none;
+}
